@@ -1,0 +1,440 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-pink: #FFB6D9;
+    --light-pink: #FFC0CB;
+    --pale-pink: #FFE4E1;
+    --dark-pink: #FF69B4;
+    --cream: #FFF8F7;
+    --text-color: #333;
+}
+
+body {
+    font-family: 'Georgia', 'Garamond', serif;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--pale-pink) 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Decorations */
+.background-decoration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    opacity: 0.1;
+    animation: float 6s ease-in-out infinite;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    background-color: var(--dark-pink);
+    border-radius: 50%;
+}
+
+.heart::before {
+    width: 30px;
+    height: 50px;
+    left: 0;
+    top: -15px;
+}
+
+.heart::after {
+    width: 30px;
+    height: 50px;
+    left: 15px;
+    top: -15px;
+}
+
+.heart::before {
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+}
+
+.heart::after {
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+}
+
+.heart-1 { top: 5%; left: 10%; animation-delay: 0s; }
+.heart-2 { top: 15%; right: 8%; animation-delay: 1s; }
+.heart-3 { top: 60%; left: 5%; animation-delay: 2s; }
+.heart-4 { top: 70%; right: 10%; animation-delay: 3s; }
+.heart-5 { top: 30%; right: 15%; animation-delay: 1.5s; }
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Container */
+.container {
+    display: flex;
+    gap: 60px;
+    justify-content: center;
+    align-items: center;
+    max-width: 1400px;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Photo Frames */
+.photo-frames {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    justify-content: center;
+}
+
+.frame {
+    background: linear-gradient(135deg, #f5e6d3 0%, #e8d4c0 100%);
+    border: 8px solid #d4a574;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.3),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.frame::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.03) 2px,
+            rgba(0, 0, 0, 0.03) 4px
+        );
+    pointer-events: none;
+}
+
+.frame:hover {
+    transform: scale(1.05);
+}
+
+.frame-large {
+    width: 220px;
+    height: 280px;
+}
+
+.frame-medium {
+    width: 200px;
+    height: 260px;
+}
+
+.frame-small {
+    width: 180px;
+    height: 240px;
+}
+
+.frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Letter Section */
+.letter-section {
+    flex: 0 0 auto;
+    position: relative;
+    width: 450px;
+    height: 500px;
+    perspective: 1000px;
+}
+
+.envelope-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    opacity: 1;
+    transition: opacity 0.8s ease-out;
+}
+
+.envelope-wrapper.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.envelope {
+    width: 300px;
+    height: 200px;
+    background: linear-gradient(135deg, #fff 0%, #f9f9f9 100%);
+    border: 2px solid var(--primary-pink);
+    border-radius: 2px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(255, 105, 180, 0.3);
+}
+
+.envelope-flap {
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 100px solid var(--primary-pink);
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.envelope:hover .envelope-flap {
+    border-top-color: var(--dark-pink);
+}
+
+.envelope-body {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 150px;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px dashed var(--light-pink);
+}
+
+.envelope-text {
+    color: var(--primary-pink);
+    font-style: italic;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* Letter */
+.letter {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #fef9f7 0%, #fffbf9 100%);
+    border: 1px solid var(--light-pink);
+    padding: 40px 30px;
+    border-radius: 2px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    overflow-y: auto;
+    z-index: 1;
+    opacity: 0;
+    transform: translateX(-100%);
+    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+}
+
+.letter.visible {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+.letter-header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--light-pink);
+    padding-bottom: 15px;
+}
+
+.letter-header h1 {
+    font-size: 28px;
+    color: var(--dark-pink);
+    font-style: italic;
+}
+
+.letter-content {
+    line-height: 1.8;
+    color: var(--text-color);
+    font-size: 14px;
+}
+
+.letter-content p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.letter-footer {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--light-pink);
+}
+
+.heart-decoration {
+    width: 20px;
+    height: 20px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.heart-decoration::before,
+.heart-decoration::after {
+    content: '';
+    position: absolute;
+    background-color: var(--dark-pink);
+    border-radius: 50%;
+}
+
+.heart-decoration::before {
+    width: 20px;
+    height: 30px;
+    left: 0;
+    top: -10px;
+}
+
+.heart-decoration::after {
+    width: 20px;
+    height: 30px;
+    left: 10px;
+    top: -10px;
+}
+
+.heart-decoration::before {
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+}
+
+.heart-decoration::after {
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .container {
+        flex-wrap: wrap;
+        gap: 40px;
+    }
+
+    .photo-frames {
+        flex-direction: row;
+        gap: 20px;
+    }
+
+    .left-frames {
+        order: 1;
+    }
+
+    .letter-section {
+        order: 2;
+    }
+
+    .right-frames {
+        order: 3;
+    }
+}
+
+@media (max-width: 768px) {
+    .letter-section {
+        width: 100%;
+        max-width: 400px;
+        height: 450px;
+    }
+
+    .container {
+        gap: 20px;
+    }
+
+    .photo-frames {
+        width: 100%;
+        flex-direction: row;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .frame-large {
+        width: 150px;
+        height: 200px;
+    }
+
+    .frame-medium {
+        width: 140px;
+        height: 180px;
+    }
+
+    .frame-small {
+        width: 120px;
+        height: 160px;
+    }
+}
+
+@media (max-width: 480px) {
+    .letter-section {
+        width: 100%;
+        height: 400px;
+    }
+
+    .container {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .photo-frames {
+        order: 2;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .letter-section {
+        order: 1;
+    }
+
+    .letter {
+        padding: 25px 20px;
+    }
+
+    .letter-header h1 {
+        font-size: 22px;
+    }
+
+    .letter-content {
+        font-size: 13px;
+    }
+}
