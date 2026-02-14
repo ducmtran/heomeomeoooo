@@ -255,7 +255,7 @@ body {
     cursor: pointer;
     position: relative;
     transition: transform 0.3s ease;
-    overflow: visible;
+    overflow: hidden;
 }
 
 .envelope:hover {
@@ -475,6 +475,26 @@ body {
 
     .letter-section {
         order: 1;
+    }
+
+    .envelope {
+        width: 250px;
+        height: 170px;
+        border: 1px solid var(--primary-pink);
+    }
+
+    .envelope-flap {
+        border-left: 125px solid transparent;
+        border-right: 125px solid transparent;
+        border-top: 85px solid var(--primary-pink);
+    }
+
+    .envelope-body {
+        height: 120px;
+    }
+
+    .envelope-text {
+        font-size: 12px;
     }
 
     .letter {
